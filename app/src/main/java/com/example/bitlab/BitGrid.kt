@@ -1,4 +1,4 @@
-package com.example.bitlab
+﻿package com.example.bitlab
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -33,7 +33,7 @@ fun BitGrid(
     compact: Boolean = false,
     modifier: Modifier = Modifier
 ) {
-    val gap = if (compact) 4.dp else 6.dp
+    val gap = if (compact) LabDimens.SpaceXs else LabDimens.SpaceSm
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -71,14 +71,14 @@ private fun BitCell(
     onClick: (() -> Unit)?,
     modifier: Modifier
 ) {
-    val shape = RoundedCornerShape(if (compact) 8.dp else 10.dp)
+    val shape = RoundedCornerShape(if (compact) LabDimens.CornerSm else LabDimens.CornerMd)
     val isOn = bit == 1
 
     var cellModifier = modifier
         .aspectRatio(1f)
         .clip(shape)
         .border(
-            width = 1.dp,
+            width = LabDimens.BorderThin,
             color = if (isOn) accent.copy(alpha = 0.9f) else LabColors.Line,
             shape = shape
         )
@@ -96,7 +96,7 @@ private fun BitCell(
             Text(
                 text = if (isOn) "1" else "0",
                 color = if (isOn) accent else LabColors.Muted,
-                fontSize = if (compact) 15.sp else 19.sp,
+                fontSize = if (compact) LabDimens.TextBitCompact else LabDimens.TextBit,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace
             )
@@ -104,7 +104,7 @@ private fun BitCell(
                 Text(
                     text = index.toString(),
                     color = LabColors.Muted.copy(alpha = 0.55f),
-                    fontSize = 8.sp,
+                    fontSize = LabDimens.TextMicro,
                     fontFamily = FontFamily.Monospace
                 )
             }

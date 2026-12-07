@@ -1,4 +1,4 @@
-package com.example.bitlab
+﻿package com.example.bitlab
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -30,21 +30,21 @@ fun LabButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(LabDimens.CornerButton)
     Box(
         modifier = modifier
-            .height(56.dp)
+            .height(LabDimens.ButtonHeight)
             .clip(shape)
-            .border(1.dp, accent.copy(alpha = 0.55f), shape)
+            .border(LabDimens.BorderThin, accent.copy(alpha = 0.55f), shape)
             .background(accent.copy(alpha = 0.12f))
             .clickable(onClick = onClick)
-            .padding(horizontal=12.dp),
+            .padding(horizontal = LabDimens.PaddingHorizontal),
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = label,
             color = accent,
-            fontSize = 16.sp,
+            fontSize = LabDimens.TextButton,
             fontWeight = FontWeight.Bold,
             maxLines = 1
         )
@@ -61,13 +61,13 @@ fun LevelChip(
     modifier: Modifier = Modifier
 ) {
     val accent = if (selected) LabColors.Neon else LabColors.Muted
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(LabDimens.CornerChip)
     Box(
         modifier = modifier
-            .height(48.dp)
+            .height(LabDimens.ChipHeight)
             .clip(shape)
             .border(
-                1.dp,
+                LabDimens.BorderThin,
                 if (selected) LabColors.Neon else LabColors.Line,
                 shape
             )
@@ -76,24 +76,24 @@ fun LevelChip(
                 else LabColors.Surface.copy(alpha = 0.6f)
             )
             .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
+            .padding(horizontal = LabDimens.PaddingHorizontal),
         contentAlignment = Alignment.Center
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
+            horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceSm)
         ) {
             Text(
                 text = "0$number",
                 color = accent,
-                fontSize = 12.sp,
+                fontSize = LabDimens.TextSmall,
                 fontWeight = FontWeight.Bold,
                 fontFamily = FontFamily.Monospace
             )
             Text(
                 text = title,
                 color = if (selected) LabColors.Text else LabColors.Muted,
-                fontSize = 13.sp,
+                fontSize = LabDimens.TextBody,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                 maxLines = 1
             )
@@ -109,28 +109,28 @@ fun ReadoutCard(
     caption: String,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(LabDimens.CornerCard)
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(1.dp, accent.copy(alpha = 0.35f), shape)
+            .border(LabDimens.BorderThin, accent.copy(alpha = 0.35f), shape)
             .background(LabColors.Surface.copy(alpha = 0.92f))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+            .padding(LabDimens.SpaceXl),
+        verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceSm)
     ) {
         Text(
             text = caption,
             color = accent,
-            fontSize = 11.sp,
+            fontSize = LabDimens.TextTiny,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.6.sp
+            letterSpacing = LabDimens.LetterSpacingCaption
         )
-        Text("DEC", color = LabColors.Muted, fontSize = 11.sp)
+        Text("DEC", color = LabColors.Muted, fontSize = LabDimens.TextTiny)
         Text(
             text = BitFormat.dec(value),
             color = LabColors.Text,
-            fontSize = 36.sp,
+            fontSize = LabDimens.TextValue,
             fontWeight = FontWeight.Bold,
             fontFamily = FontFamily.Monospace,
             maxLines = 1
@@ -139,19 +139,19 @@ fun ReadoutCard(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("HEX", color = LabColors.Muted, fontSize = 11.sp)
+            Text("HEX", color = LabColors.Muted, fontSize = LabDimens.TextTiny)
             Text(
                 text = BitFormat.hex(value),
                 color = LabColors.Violet,
-                fontSize = 14.sp,
+                fontSize = LabDimens.TextLevelTitle,
                 fontFamily = FontFamily.Monospace
             )
         }
-        Text("BIN", color = LabColors.Muted, fontSize = 11.sp)
+        Text("BIN", color = LabColors.Muted, fontSize = LabDimens.TextTiny)
         Text(
             text = BitFormat.bin(value),
             color = LabColors.Neon,
-            fontSize = 13.sp,
+            fontSize = LabDimens.TextBody,
             fontFamily = FontFamily.Monospace,
             maxLines = 1
         )
@@ -164,8 +164,8 @@ fun SectionLabel(text: String, accent: Color) {
     Text(
         text = text,
         color = accent,
-        fontSize = 11.sp,
+        fontSize = LabDimens.TextTiny,
         fontWeight = FontWeight.Bold,
-        letterSpacing = 1.4.sp
+        letterSpacing = LabDimens.LetterSpacingSection
     )
 }

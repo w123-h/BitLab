@@ -1,4 +1,4 @@
-package com.example.bitlab
+﻿package com.example.bitlab
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,7 +25,7 @@ fun LevelOneScreen() {
 
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceXl)
     ) {
         ReadoutCard(
             value = value,
@@ -33,7 +33,7 @@ fun LevelOneScreen() {
             caption = "УРОВЕНЬ 01 · ОДНО INT-СОСТОЯНИЕ"
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)) {
             SectionLabel("32 БИТА · НАЖМИ НА КВАДРАТ", LabColors.Neon)
             BitGrid(
                 value = value,
@@ -44,7 +44,7 @@ fun LevelOneScreen() {
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
         ) {
             LabButton(
                 label = "Сброс",
@@ -69,7 +69,7 @@ fun LevelOneScreen() {
         Text(
             text = "Никаких списков и массивов — только число",
             color = LabColors.Muted,
-            fontSize = 12.sp
+            fontSize = LabDimens.TextSmall
         )
     }
 }

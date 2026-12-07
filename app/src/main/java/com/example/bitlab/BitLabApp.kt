@@ -1,4 +1,4 @@
-package com.example.bitlab
+﻿package com.example.bitlab
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -64,14 +64,14 @@ fun BitLabApp() {
                 .statusBarsPadding()
                 .navigationBarsPadding()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+                .padding(horizontal = LabDimens.SpaceXl, vertical = LabDimens.SpaceHuge),
+            verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceXxl)
         ) {
             Header(level)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
             ) {
                 LevelChip(1, "Биты", level == 1, { level = 1 }, Modifier.weight(1f))
                 LevelChip(2, "Сдвиги", level == 2, { level = 2 }, Modifier.weight(1f))
@@ -98,20 +98,20 @@ private fun Header(level: Int) {
             Text(
                 text = "БИТ·ЛАБ",
                 color = LabColors.Text,
-                fontSize = 30.sp,
+                fontSize = LabDimens.TextTitle,
                 fontWeight = FontWeight.Black,
-                letterSpacing = 2.sp
+                letterSpacing = LabDimens.LetterSpacingTitle
             )
             Text(
                 text = "32 бита · три уровня",
                 color = LabColors.Muted,
-                fontSize = 12.sp
+                fontSize = LabDimens.TextSmall
             )
         }
         Text(
             text = "0$level / 03",
             color = LabColors.Neon,
-            fontSize = 14.sp,
+            fontSize = LabDimens.TextLevelTitle,
             fontFamily = FontFamily.Monospace,
             fontWeight = FontWeight.Bold
         )

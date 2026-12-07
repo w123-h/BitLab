@@ -1,4 +1,4 @@
-package com.example.bitlab
+﻿package com.example.bitlab
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +37,7 @@ fun LevelThreeScreen() {
 
     Column(
         modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceLg)
     ) {
         NumberHeader("A", a, LabColors.Neon)
         BitGrid(
@@ -55,7 +55,7 @@ fun LevelThreeScreen() {
             compact = true
         )
 
-        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceSm)) {
             SectionLabel("ОПЕРАЦИЯ", LabColors.Amber)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 BitOp.entries.forEachIndexed { index, item ->
@@ -66,7 +66,7 @@ fun LevelThreeScreen() {
                         label = {
                             Text(
                                 text = item.name,
-                                fontSize = 12.sp,
+                                fontSize = LabDimens.TextSmall,
                                 fontWeight = FontWeight.Bold
                             )
                         }
@@ -94,14 +94,14 @@ private fun NumberHeader(label: String, value: Int, accent: androidx.compose.ui.
         Text(
             text = label,
             color = accent,
-            fontSize = 13.sp,
+            fontSize = LabDimens.TextBody,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp
+            letterSpacing = LabDimens.LetterSpacingHeader
         )
         Text(
             text = "${BitFormat.dec(value)}  ${BitFormat.hex(value)}",
             color = accent.copy(alpha = 0.85f),
-            fontSize = 12.sp,
+            fontSize = LabDimens.TextSmall,
             fontFamily = FontFamily.Monospace
         )
     }
