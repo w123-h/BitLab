@@ -1,5 +1,8 @@
 ﻿package com.example.bitlab
 
+import com.example.bitlab.ui.theme.LabColors
+import com.example.bitlab.ui.theme.LabDimens
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable

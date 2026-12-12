@@ -1,4 +1,6 @@
-package com.example.bitlab
+﻿package com.example.bitlab
+
+import com.example.bitlab.ui.theme.BitLabTheme
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

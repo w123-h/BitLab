@@ -39,13 +39,16 @@ var value: Int by remember { mutableStateOf(0) }
 app/src/main/java/com/example/bitlab/
 ├── MainActivity.kt      — только точка входа
 ├── BitLabApp.kt         — оболочка: фон, шапка, переключатель уровней
-├── Theme.kt             — палитра и тема
 ├── BitFormat.kt         — чтение/переключение битов, DEC/HEX/BIN, парсинг ввода
 ├── BitGrid.kt           — сетка 4×8, кликабельные ячейки
 ├── Components.kt        — кнопки, «плашки» уровней, индикатор значений
 ├── LevelOneScreen.kt    — уровень 1
 ├── LevelTwoScreen.kt    — уровень 2
-└── LevelThreeScreen.kt  — уровень 3
+├── LevelThreeScreen.kt  — уровень 3
+└── ui/theme/
+    ├── Color.kt         — палитра (LabColors)
+    ├── Type.kt          — типографика и размеры (LabDimens)
+    └── Theme.kt         — единая тёмная тема, без переключения
 ```
 
 Минимальная версия: Android 7.0 (API 24). Сборка проверена: `BUILD SUCCESSFUL`.

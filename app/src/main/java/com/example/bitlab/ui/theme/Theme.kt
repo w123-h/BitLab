@@ -1,9 +1,10 @@
-package com.example.bitlab
+package com.example.bitlab.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 
+/** Единая тёмная тема — без переключения на светлую. */
 @Composable
 fun BitLabTheme(content: @Composable () -> Unit) {
     val scheme = darkColorScheme(
@@ -22,5 +23,10 @@ fun BitLabTheme(content: @Composable () -> Unit) {
         outline = LabColors.Line,
         error = LabColors.Rose
     )
-    MaterialTheme(colorScheme = scheme, content = content)
+
+    MaterialTheme(
+        colorScheme = scheme,
+        typography = Typography,
+        content = content
+    )
 }
