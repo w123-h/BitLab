@@ -2,6 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
+import com.example.bitlab.ui.theme.LabText
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -37,7 +38,7 @@ fun LevelTwoScreen() {
         ReadoutCard(
             value = value,
             accent = LabColors.Violet,
-            caption = "УРОВЕНЬ 02 · СДВИГИ И ВВОД"
+            caption = LabText.LevelTwoCaption
         )
 
         OutlinedTextField(
@@ -47,12 +48,12 @@ fun LevelTwoScreen() {
                 BitFormat.parse(text)?.let { value = it }
             },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Число: 13, 0x0000000D или 0b1101") },
+            label = { Text(LabText.NumberInputLabel) },
             singleLine = true,
             isError = parsed == null,
             supportingText = {
                 Text(
-                    text = if (parsed == null) "Не распознал число" else "Ввод → биты мгновенно",
+                    text = if (parsed == null) LabText.NumberInputError else LabText.NumberInputOk,
                     fontSize = LabDimens.TextTiny
                 )
             },
@@ -72,7 +73,7 @@ fun LevelTwoScreen() {
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)) {
-            SectionLabel("СДВИГ НА 1 БИТ", LabColors.Violet)
+            SectionLabel(LabText.ShiftSection, LabColors.Violet)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
@@ -85,11 +86,11 @@ fun LevelTwoScreen() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
             ) {
-                LabButton("Сброс", LabColors.Rose, {
+                LabButton(LabText.Reset, LabColors.Rose, {
                     value = 0
                     input = "0"
                 }, Modifier.weight(1f))
-                LabButton("NOT", LabColors.Amber, {
+                LabButton(LabText.Not, LabColors.Amber, {
                     value = value.inv()
                     input = value.toString()
                 }, Modifier.weight(1f))
@@ -97,7 +98,7 @@ fun LevelTwoScreen() {
         }
 
         Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)) {
-            SectionLabel("БИТЫ ЧИСЛА", LabColors.Violet)
+            SectionLabel(LabText.NumberBitsSection, LabColors.Violet)
             BitGrid(
                 value = value,
                 onBitClick = { i ->

@@ -2,6 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
+import com.example.bitlab.ui.theme.LabText
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -76,9 +77,9 @@ fun BitLabApp() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
             ) {
-                LevelChip(1, "Биты", level == 1, { level = 1 }, Modifier.weight(1f))
-                LevelChip(2, "Сдвиги", level == 2, { level = 2 }, Modifier.weight(1f))
-                LevelChip(3, "Логика", level == 3, { level = 3 }, Modifier.weight(1f))
+                LevelChip(1, LabText.LevelBitsTitle, level == 1, { level = 1 }, Modifier.weight(1f))
+                LevelChip(2, LabText.LevelShiftTitle, level == 2, { level = 2 }, Modifier.weight(1f))
+                LevelChip(3, LabText.LevelLogicTitle, level == 3, { level = 3 }, Modifier.weight(1f))
             }
 
             when (level) {
@@ -99,20 +100,20 @@ private fun Header(level: Int) {
     ) {
         Column {
             Text(
-                text = "БИТ·ЛАБ",
+                text = LabText.AppTitle,
                 color = LabColors.Text,
                 fontSize = LabDimens.TextTitle,
                 fontWeight = FontWeight.Black,
                 letterSpacing = LabDimens.LetterSpacingTitle
             )
             Text(
-                text = "32 бита · три уровня",
+                text = LabText.AppSubtitle,
                 color = LabColors.Muted,
                 fontSize = LabDimens.TextSmall
             )
         }
         Text(
-            text = "0$level / 03",
+            text = LabText.levelCounter(level),
             color = LabColors.Neon,
             fontSize = LabDimens.TextLevelTitle,
             fontFamily = FontFamily.Monospace,

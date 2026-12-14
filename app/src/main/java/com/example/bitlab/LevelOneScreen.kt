@@ -2,6 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
+import com.example.bitlab.ui.theme.LabText
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,11 +34,11 @@ fun LevelOneScreen() {
         ReadoutCard(
             value = value,
             accent = LabColors.Neon,
-            caption = "УРОВЕНЬ 01 · ОДНО INT-СОСТОЯНИЕ"
+            caption = LabText.LevelOneCaption
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)) {
-            SectionLabel("32 БИТА · НАЖМИ НА КВАДРАТ", LabColors.Neon)
+            SectionLabel(LabText.BitsSection, LabColors.Neon)
             BitGrid(
                 value = value,
                 onBitClick = { i -> value = value xor (1 shl i) },
@@ -50,19 +51,19 @@ fun LevelOneScreen() {
             horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
         ) {
             LabButton(
-                label = "Сброс",
+                label = LabText.Reset,
                 accent = LabColors.Rose,
                 onClick = { value = 0 },
                 modifier = Modifier.weight(1f)
             )
             LabButton(
-                label = "Случайное",
+                label = LabText.Random,
                 accent = LabColors.Violet,
                 onClick = { value = BitFormat.random() },
                 modifier = Modifier.weight(1f)
             )
             LabButton(
-                label = "NOT",
+                label = LabText.Not,
                 accent = LabColors.Amber,
                 onClick = { value = value.inv() },
                 modifier = Modifier.weight(1f)
@@ -70,7 +71,7 @@ fun LevelOneScreen() {
         }
 
         Text(
-            text = "Никаких списков и массивов — только число",
+            text = LabText.LevelOneNote,
             color = LabColors.Muted,
             fontSize = LabDimens.TextSmall
         )

@@ -2,6 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
+import com.example.bitlab.ui.theme.LabText
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -87,7 +88,7 @@ fun LevelChip(
             horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceSm)
         ) {
             Text(
-                text = "0$number",
+                text = LabText.levelNumber(number),
                 color = accent,
                 fontSize = LabDimens.TextSmall,
                 fontWeight = FontWeight.Bold,
@@ -129,7 +130,7 @@ fun ReadoutCard(
             fontWeight = FontWeight.Bold,
             letterSpacing = LabDimens.LetterSpacingCaption
         )
-        Text("DEC", color = LabColors.Muted, fontSize = LabDimens.TextTiny)
+        Text(LabText.LabelDec, color = LabColors.Muted, fontSize = LabDimens.TextTiny)
         Text(
             text = BitFormat.dec(value),
             color = LabColors.Text,
@@ -142,7 +143,7 @@ fun ReadoutCard(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text("HEX", color = LabColors.Muted, fontSize = LabDimens.TextTiny)
+            Text(LabText.LabelHex, color = LabColors.Muted, fontSize = LabDimens.TextTiny)
             Text(
                 text = BitFormat.hex(value),
                 color = LabColors.Violet,
@@ -150,7 +151,7 @@ fun ReadoutCard(
                 fontFamily = FontFamily.Monospace
             )
         }
-        Text("BIN", color = LabColors.Muted, fontSize = LabDimens.TextTiny)
+        Text(LabText.LabelBin, color = LabColors.Muted, fontSize = LabDimens.TextTiny)
         Text(
             text = BitFormat.bin(value),
             color = LabColors.Neon,

@@ -2,6 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
+import com.example.bitlab.ui.theme.LabText
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -42,7 +43,7 @@ fun LevelThreeScreen() {
         modifier = Modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceLg)
     ) {
-        NumberHeader("A", a, LabColors.Neon)
+        NumberHeader(LabText.LabelA, a, LabColors.Neon)
         BitGrid(
             value = a,
             onBitClick = { i -> a = a xor (1 shl i) },
@@ -50,7 +51,7 @@ fun LevelThreeScreen() {
             compact = true
         )
 
-        NumberHeader("B", b, LabColors.Violet)
+        NumberHeader(LabText.LabelB, b, LabColors.Violet)
         BitGrid(
             value = b,
             onBitClick = { i -> b = b xor (1 shl i) },
@@ -59,7 +60,7 @@ fun LevelThreeScreen() {
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceSm)) {
-            SectionLabel("ОПЕРАЦИЯ", LabColors.Amber)
+            SectionLabel(LabText.OperationSection, LabColors.Amber)
             SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                 BitOp.entries.forEachIndexed { index, item ->
                     SegmentedButton(
@@ -78,7 +79,7 @@ fun LevelThreeScreen() {
             }
         }
 
-        NumberHeader("РЕЗУЛЬТАТ", result, LabColors.Amber)
+        NumberHeader(LabText.LabelResult, result, LabColors.Amber)
         BitGrid(
             value = result,
             accent = LabColors.Amber,
