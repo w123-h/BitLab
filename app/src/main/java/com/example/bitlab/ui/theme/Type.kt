@@ -19,50 +19,6 @@ val Typography = Typography(
     )
 )
 
-/** Все тексты и описания интерфейса — только здесь. */
-object LabText {
-    // Оболочка
-    const val AppTitle = "БИТ·ЛАБ"
-    const val AppSubtitle = "32 бита · три уровня"
-    fun levelCounter(level: Int): String = "0$level / 03"
-
-    // Названия уровней
-    const val LevelBitsTitle = "Биты"
-    const val LevelShiftTitle = "Сдвиги"
-    const val LevelLogicTitle = "Логика"
-
-    // Описания уровней
-    const val LevelOneCaption = "УРОВЕНЬ 01 · ОДНО INT-СОСТОЯНИЕ"
-    const val LevelTwoCaption = "УРОВЕНЬ 02 · СДВИГИ И ВВОД"
-
-    // Подписи секций
-    const val BitsSection = "32 БИТА · НАЖМИ НА КВАДРАТ"
-    const val ShiftSection = "СДВИГ НА 1 БИТ"
-    const val NumberBitsSection = "БИТЫ ЧИСЛА"
-    const val OperationSection = "ОПЕРАЦИЯ"
-
-    // Кнопки
-    const val Reset = "Сброс"
-    const val Random = "Случайное"
-    const val Not = "NOT"
-
-    // Подсказки
-    const val LevelOneNote = "Никаких списков и массивов — только число"
-    const val NumberInputLabel = "Число: 13, 0x0000000D или 0b1101"
-    const val NumberInputError = "Не распознал число"
-    const val NumberInputOk = "Ввод → биты мгновенно"
-
-    // Метки значений
-    const val LabelA = "A"
-    const val LabelB = "B"
-    const val LabelResult = "РЕЗУЛЬТАТ"
-    const val LabelDec = "DEC"
-    const val LabelHex = "HEX"
-    const val LabelBin = "BIN"
-
-    fun levelNumber(number: Int): String = "0$number"
-}
-
 /** Все размеры приложения — только здесь. */
 object LabDimens {
     // Отступы
@@ -105,4 +61,106 @@ object LabDimens {
     val LetterSpacingSection = 1.4.sp
     val LetterSpacingCaption = 1.6.sp
     val LetterSpacingTitle = 2.sp
+}
+
+/** Все текстовые стили приложения — только здесь. */
+object LabTextStyles {
+    // Шапка
+    val Title = TextStyle(
+        fontWeight = FontWeight.Black,
+        fontSize = LabDimens.TextTitle,
+        letterSpacing = LabDimens.LetterSpacingTitle
+    )
+    val Subtitle = TextStyle(
+        fontSize = LabDimens.TextSmall
+    )
+    val LevelCounter = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextLevelTitle
+    )
+
+    // Табы уровней
+    val ChipNumber = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextSmall
+    )
+    val ChipTitle = TextStyle(
+        fontSize = LabDimens.TextBody
+    )
+    val ChipTitleSelected = ChipTitle.copy(fontWeight = FontWeight.Bold)
+
+    // Карточка показаний
+    val ReadoutCaption = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextTiny,
+        letterSpacing = LabDimens.LetterSpacingCaption
+    )
+    val ReadoutLabel = TextStyle(
+        fontSize = LabDimens.TextTiny
+    )
+    val ReadoutDec = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextValue
+    )
+    val ReadoutHex = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontSize = LabDimens.TextLevelTitle
+    )
+    val ReadoutBin = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontSize = LabDimens.TextBody
+    )
+
+    // Секции и кнопки
+    val SectionLabel = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextTiny,
+        letterSpacing = LabDimens.LetterSpacingSection
+    )
+    val Button = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextButton
+    )
+    val SegmentedButton = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextSmall
+    )
+
+    // Биты
+    val Bit = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextBit
+    )
+    val BitCompact = Bit.copy(fontSize = LabDimens.TextBitCompact)
+    val BitIndex = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontSize = LabDimens.TextMicro
+    )
+
+    // Заголовки чисел A / B / РЕЗУЛЬТАТ
+    val NumberLabel = TextStyle(
+        fontWeight = FontWeight.Bold,
+        fontSize = LabDimens.TextBody,
+        letterSpacing = LabDimens.LetterSpacingHeader
+    )
+    val NumberValue = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontSize = LabDimens.TextSmall
+    )
+
+    // Ввод и подписи
+    val Input = TextStyle(
+        fontFamily = FontFamily.Monospace,
+        fontSize = LabDimens.TextInput
+    )
+    val Supporting = TextStyle(
+        fontSize = LabDimens.TextTiny
+    )
+    val Note = TextStyle(
+        fontSize = LabDimens.TextSmall
+    )
 }

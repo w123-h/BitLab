@@ -2,7 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
-import com.example.bitlab.ui.theme.LabText
+import com.example.bitlab.ui.theme.LabTextStyles
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,10 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /** Кнопка в стиле панели управления — не стандартная Material-кнопка. */
 @Composable
@@ -48,8 +44,7 @@ fun LabButton(
         Text(
             text = label,
             color = accent,
-            fontSize = LabDimens.TextButton,
-            fontWeight = FontWeight.Bold,
+            style = LabTextStyles.Button,
             maxLines = 1
         )
     }
@@ -88,17 +83,14 @@ fun LevelChip(
             horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceSm)
         ) {
             Text(
-                text = LabText.levelNumber(number),
+                text = "0$number",
                 color = accent,
-                fontSize = LabDimens.TextSmall,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace
+                style = LabTextStyles.ChipNumber
             )
             Text(
                 text = title,
                 color = if (selected) LabColors.Text else LabColors.Muted,
-                fontSize = LabDimens.TextBody,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                style = if (selected) LabTextStyles.ChipTitleSelected else LabTextStyles.ChipTitle,
                 maxLines = 1
             )
         }
@@ -126,37 +118,31 @@ fun ReadoutCard(
         Text(
             text = caption,
             color = accent,
-            fontSize = LabDimens.TextTiny,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = LabDimens.LetterSpacingCaption
+            style = LabTextStyles.ReadoutCaption
         )
-        Text(LabText.LabelDec, color = LabColors.Muted, fontSize = LabDimens.TextTiny)
+        Text("DEC", color = LabColors.Muted, style = LabTextStyles.ReadoutLabel)
         Text(
             text = BitFormat.dec(value),
             color = LabColors.Text,
-            fontSize = LabDimens.TextValue,
-            fontWeight = FontWeight.Bold,
-            fontFamily = FontFamily.Monospace,
+            style = LabTextStyles.ReadoutDec,
             maxLines = 1
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(LabText.LabelHex, color = LabColors.Muted, fontSize = LabDimens.TextTiny)
+            Text("HEX", color = LabColors.Muted, style = LabTextStyles.ReadoutLabel)
             Text(
                 text = BitFormat.hex(value),
                 color = LabColors.Violet,
-                fontSize = LabDimens.TextLevelTitle,
-                fontFamily = FontFamily.Monospace
+                style = LabTextStyles.ReadoutHex
             )
         }
-        Text(LabText.LabelBin, color = LabColors.Muted, fontSize = LabDimens.TextTiny)
+        Text("BIN", color = LabColors.Muted, style = LabTextStyles.ReadoutLabel)
         Text(
             text = BitFormat.bin(value),
             color = LabColors.Neon,
-            fontSize = LabDimens.TextBody,
-            fontFamily = FontFamily.Monospace,
+            style = LabTextStyles.ReadoutBin,
             maxLines = 1
         )
     }
@@ -168,8 +154,6 @@ fun SectionLabel(text: String, accent: Color) {
     Text(
         text = text,
         color = accent,
-        fontSize = LabDimens.TextTiny,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = LabDimens.LetterSpacingSection
+        style = LabTextStyles.SectionLabel
     )
 }

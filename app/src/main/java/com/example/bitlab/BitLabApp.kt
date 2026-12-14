@@ -2,7 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
-import com.example.bitlab.ui.theme.LabText
+import com.example.bitlab.ui.theme.LabTextStyles
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -27,10 +27,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * Оболочка: фон, шапка, выбор уровня и прокрутка контента.
@@ -77,9 +73,9 @@ fun BitLabApp() {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
             ) {
-                LevelChip(1, LabText.LevelBitsTitle, level == 1, { level = 1 }, Modifier.weight(1f))
-                LevelChip(2, LabText.LevelShiftTitle, level == 2, { level = 2 }, Modifier.weight(1f))
-                LevelChip(3, LabText.LevelLogicTitle, level == 3, { level = 3 }, Modifier.weight(1f))
+                LevelChip(1, "Биты", level == 1, { level = 1 }, Modifier.weight(1f))
+                LevelChip(2, "Сдвиги", level == 2, { level = 2 }, Modifier.weight(1f))
+                LevelChip(3, "Логика", level == 3, { level = 3 }, Modifier.weight(1f))
             }
 
             when (level) {
@@ -100,24 +96,20 @@ private fun Header(level: Int) {
     ) {
         Column {
             Text(
-                text = LabText.AppTitle,
+                text = "БИТ·ЛАБ",
                 color = LabColors.Text,
-                fontSize = LabDimens.TextTitle,
-                fontWeight = FontWeight.Black,
-                letterSpacing = LabDimens.LetterSpacingTitle
+                style = LabTextStyles.Title
             )
             Text(
-                text = LabText.AppSubtitle,
+                text = "32 бита · три уровня",
                 color = LabColors.Muted,
-                fontSize = LabDimens.TextSmall
+                style = LabTextStyles.Subtitle
             )
         }
         Text(
-            text = LabText.levelCounter(level),
+            text = "0$level / 03",
             color = LabColors.Neon,
-            fontSize = LabDimens.TextLevelTitle,
-            fontFamily = FontFamily.Monospace,
-            fontWeight = FontWeight.Bold
+            style = LabTextStyles.LevelCounter
         )
     }
 }

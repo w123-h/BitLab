@@ -47,7 +47,7 @@ app/src/main/java/com/example/bitlab/
 ├── LevelThreeScreen.kt  — уровень 3
 └── ui/theme/
     ├── Color.kt         — палитра (LabColors)
-    ├── Type.kt          — типографика и размеры (LabDimens)
+    ├── Type.kt          — типографика, стили текста (LabTextStyles) и размеры (LabDimens)
     └── Theme.kt         — единая тёмная тема, без переключения
 ```
 

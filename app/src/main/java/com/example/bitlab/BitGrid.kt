@@ -2,6 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
+import com.example.bitlab.ui.theme.LabTextStyles
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -19,10 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * 32 квадратика: 4 ряда по 8 бит.
@@ -99,16 +96,13 @@ private fun BitCell(
             Text(
                 text = if (isOn) "1" else "0",
                 color = if (isOn) accent else LabColors.Muted,
-                fontSize = if (compact) LabDimens.TextBitCompact else LabDimens.TextBit,
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.Monospace
+                style = if (compact) LabTextStyles.BitCompact else LabTextStyles.Bit
             )
             if (!compact) {
                 Text(
                     text = index.toString(),
                     color = LabColors.Muted.copy(alpha = 0.55f),
-                    fontSize = LabDimens.TextMicro,
-                    fontFamily = FontFamily.Monospace
+                    style = LabTextStyles.BitIndex
                 )
             }
         }

@@ -2,7 +2,7 @@
 
 import com.example.bitlab.ui.theme.LabColors
 import com.example.bitlab.ui.theme.LabDimens
-import com.example.bitlab.ui.theme.LabText
+import com.example.bitlab.ui.theme.LabTextStyles
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,8 +15,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * Уровень 1: ровно одно состояние — Int.
@@ -34,11 +32,11 @@ fun LevelOneScreen() {
         ReadoutCard(
             value = value,
             accent = LabColors.Neon,
-            caption = LabText.LevelOneCaption
+            caption = "УРОВЕНЬ 01 · ОДНО INT-СОСТОЯНИЕ"
         )
 
         Column(verticalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)) {
-            SectionLabel(LabText.BitsSection, LabColors.Neon)
+            SectionLabel("32 БИТА · НАЖМИ НА КВАДРАТ", LabColors.Neon)
             BitGrid(
                 value = value,
                 onBitClick = { i -> value = value xor (1 shl i) },
@@ -51,19 +49,19 @@ fun LevelOneScreen() {
             horizontalArrangement = Arrangement.spacedBy(LabDimens.SpaceMd)
         ) {
             LabButton(
-                label = LabText.Reset,
+                label = "Сброс",
                 accent = LabColors.Rose,
                 onClick = { value = 0 },
                 modifier = Modifier.weight(1f)
             )
             LabButton(
-                label = LabText.Random,
+                label = "Случайное",
                 accent = LabColors.Violet,
                 onClick = { value = BitFormat.random() },
                 modifier = Modifier.weight(1f)
             )
             LabButton(
-                label = LabText.Not,
+                label = "NOT",
                 accent = LabColors.Amber,
                 onClick = { value = value.inv() },
                 modifier = Modifier.weight(1f)
@@ -71,9 +69,9 @@ fun LevelOneScreen() {
         }
 
         Text(
-            text = LabText.LevelOneNote,
+            text = "Никаких списков и массивов — только число",
             color = LabColors.Muted,
-            fontSize = LabDimens.TextSmall
+            style = LabTextStyles.Note
         )
     }
 }
