@@ -74,7 +74,7 @@ fun LevelTwoScreen() {
             ) {
                 LabButton("<<", LabColors.Neon, { value = value shl 1 }, Modifier.weight(1f))
                 LabButton(">>", LabColors.Violet, { value = value shr 1 }, Modifier.weight(1f))
-                LabButton(">>>", LabColors.Amber, { value = value ushr 1 }, Modifier.weight(1f))
+                LabButton(">>>", LabColors.Amber, { value = value ushr 2 }, Modifier.weight(1f))
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
