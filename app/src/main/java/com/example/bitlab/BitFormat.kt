@@ -38,5 +38,9 @@ object BitFormat {
         null
     }
 
+    override fun equals(other: Any?): Boolean {
+        return super.equals(other)
+    }
+
     fun random(): Int = Random.nextInt()
 }
